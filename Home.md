@@ -12,7 +12,7 @@ had to rate the movies after all. And while they were there, they could also mak
 movie preferences. Even better, the engine behind all that could recommend new friends and movies to them, derived from their interests and
 existing friends.
 
-[[cineasts.png]]
+[[https://github.com/jexp/cineasts/raw/master/cineasts.png]]
 
 I looked for possible sources for data, IMDB was my first stop, but they charge 15k for data usage. Fortunately I found themoviedb.org which has 
 liberal terms and conditions and a nice API for fetching the data.
