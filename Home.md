@@ -1,6 +1,7 @@
 [[springdatagraph.png]]
 
-# Tutorial Spring Data Graph, written by Michael Hunger <http://twitter.com/mesirii>, updated for Spring Data Neo4j 4, M1
+# Tutorial Spring Data Graph
+### Written by Michael Hunger <http://twitter.com/mesirii>, updated for Spring Data Neo4j 4, M1
 
 ## Allow me to introduce - Cineasts.net 
 
@@ -343,7 +344,7 @@ Now a test to make sure we can create and access relationship entities-
         assertEquals("Forrest Gump", foundTomHanks.getRoles().iterator().next().getName());
     }
 ```
-== Requisites - Populating the database
+## Requisites - Populating the database
 
 Time to put this on display. But I needed some test data first. So I wrote a small class, DatabasePopulator, for populating the database which could be called from my controller.
 To make it safe to call it several times I added lookups to check for existing entries. A simple /populate endpoint for the controller that called it would
@@ -368,32 +369,16 @@ public List<Movie> populateDatabase() {
 }
 
 ```
-== Showing off - Web views
+## Showing off - Web views
 
 After I had the means to put some data in the graph database, I also wanted to show it. So adding the controller method to show a single movie with its attributes
 and cast in a jsp was straightforward. Actually just using the repository to look the movie up and add it to the model. Then forward to the /movies/show view and voilá.
 
 [[showMovie.png]]
 
-== What was his name? - Searching //todo
-
-The next thing was to allow users to search for some movies. So I needed some fulltext-search capabilities. As the index provider implementation of Neo4j builds on
-lucene I was delighted to see that fulltext indexes are supported out of the box.
-
-So I happily annotated the title field of my Movie class with @Index(fulltext=true) and was told with an exception that I have to specify a separate index name for that.
-So it became @Indexed(fulltext = true, indexName = "search"). The corresponding finder method is called findAllByQuery. So there was my second repository method for 
-searching movies. To restrict the size of the returned set I just added a limit for now that cuts the result after that many entries.
-
-
 ```java
-public void List<Movie> searchForMovie(String query, int count) {
-    List<Movie> movies=new ArrayList<Movie>(count);
-    for (Movie movie : movieFinder.findAllByQuery("title", query)) {
-        movies.add(movie);
-        if (count-- == 0) break;
-    }
-    return movies;
-}
+ @Query("MATCH (movie:Movie) WHERE movie.title=~{0} RETURN movie")
+    Iterable<Movie> findByTitleLike(String title);
 
 ```
 
