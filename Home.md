@@ -1,8 +1,8 @@
 [[springdatagraph.png]]
 
-= Tutorial Spring Data Graph, written by Michael Hunger <http://twitter.com/mesirii>, updated for Spring Data Neo4j 4, M1
+# Tutorial Spring Data Graph, written by Michael Hunger <http://twitter.com/mesirii>, updated for Spring Data Neo4j 4, M1
 
-== Allow me to introduce - Cineasts.net 
+## Allow me to introduce - Cineasts.net 
 
 Once upon a time I wanted to build a social movie database myself. First things first - I had a name: "Cineasts" - the people
 crazy about movies. So I went ahead and bought the domain, cineasts.net. So, the project was almost done.
@@ -19,7 +19,7 @@ liberal terms and conditions and a nice API for fetching the data.
 
 There were many more ideas but I wanted to get something done over the course of one day. So this was the scope I was going to tackle.
 
-== Scope: Spring
+## Scope: Spring
 
 Being a Spring Developer, I would, of course, choose components of the Spring Framework to do most of the work. I'd already come up with the ideas -
 that should be enough.
@@ -31,7 +31,7 @@ at the list of projects supporting the different NoSQL databases. Only one menti
 Spring Data Graph for Neo4j, a graph database. Neo4j's pitch of "value in relationships" and the accompanying docs looked like what I needed. 
 I decided to give it a try.
 
-== Preparations - Required Setup
+## Preparations - Required Setup
 
 To setup the project I created a public github account and began setting up the infrastructure for a spring web project using maven as build
 system. So I added the dependencies for the springframework libraries, put the web.xml for the DispatcherServlet and the applicationContext.xml
@@ -99,7 +99,7 @@ I looked at the README at github and then checked it with the manual, just one m
 
 I spun up jetty to see if there were any obvious issues with the config. Check.
 
-== Setting the Stage - Movies Domain
+## Setting the Stage - Movies Domain
 
 The domain model was the next thing I planned to work on. I wanted to flesh it out first before diving into library details. Going along the ideas outlined before I
 came up with this. I also peeked in the datamodel of my import data source http://docs.themoviedb.apiary.io/[themoviedb] to confirm that it matched my expectations.
@@ -156,7 +156,7 @@ class Rating {
 
 I wrote some basic tests to assure that the basic plumbing worked. Check.
 
-== Graphs ahead - Learning Neo4j
+## Graphs ahead - Learning Neo4j
 
 Then came the unknown - how to put these domain objects into the graph. First I read up about graph databases, especially Neo4j. Their data model consists
 of nodes and relationships all of which can have properties. Relationships as first class citizens - I liked that. It also has a powerful declarative query language, Cypher,
@@ -167,9 +167,9 @@ I also learned that Neo4j was transactional and provided the known ACID guarante
 my head around than non-transactional eventual persistence. That also meant that I had to manage transactions somehow. Keep that in mind.
 
 
-== Conjuring Magic - Spring Data Graph
+## Conjuring Magic - Spring Data Graph
 
-=== Decorations - Annotated Domain
+### Decorations - Annotated Domain
 
 Using the graph database api in my domain would pollute my classes with lots of database details. I didn't want that. Spring Data Graph
 promised to do the heavy lifting for me. So I checked that next.
@@ -255,9 +255,9 @@ That worked, cool. But what about transactions I didn't declare the test to be t
 implicit transaction - so that was like an EntityManager would behave. Ok for me. I also learned that for more complex operations on the entities I needed
 external transactions.
 
-=== A convincing act - Relationships
+### A convincing act - Relationships
 
-==== Value in Relationships - Creating them
+#### Value in Relationships - Creating them
 
 Next were relationships. Direct relationships didn't require any annotation. Unfortunately I had none of those. So I went for the Role relationship
 between Movie and Actor. It had to be annotated with @RelationshipEntity and the @StartNode and @EndNode had to be marked. This will create an
@@ -291,7 +291,7 @@ public Role playedIn(Movie movie, String roleName) {
 
 ```
 
-==== Who's there ? - Accessing related entities
+#### Who's there ? - Accessing related entities
 
 What was left - accessing those relationships. I already had the appropriate fields in both classes. Time to annotate them correctly. For the fields providing
 access to the entities on the other side of the relationship this was straightforward. Providing the target type again (thanks to Java's type erasure) and the
@@ -397,7 +397,7 @@ public void List<Movie> searchForMovie(String query, int count) {
 
 ```
 
-== Look what i've found - Listing Results
+## Look what i've found - Listing Results
 
 I then used this result in the controller to render a list of movies driven by a search box. The movie properties and the cast was accessed by the getters in the
 domain classes.
@@ -418,11 +418,11 @@ domain classes.
 
 ```
 
-== Movies 2.0 - Adding social
+## Movies 2.0 - Adding social
 
 But this was just a plain old movie database (POMD). My idea of socializing this business was not realized.
 
-=== See, mom a Cineast! - Users
+### See, mom a Cineast! - Users
 
 So I took the User class that I already coded up before and made it a full fledged Spring Data Graph member.
 
@@ -475,7 +475,7 @@ public class Rating {
 }
 
 ```
-=== Beware, Critics - Rating
+### Beware, Critics - Rating
 
 I also put a ratings field into the movie to be able to show its ratings. And a method to average the stars it got.
 
@@ -521,7 +521,7 @@ public interface CineastsUserDetailsService extends UserDetailsService {
 
 ```
 
-=== Protecting Assets - Adding Security
+### Protecting Assets - Adding Security
 
 To use the user in the webapp I had to put it in the session and add login and registration pages. Of course the pages that only worked with a valid user
 account had to be secured as well.
@@ -596,7 +596,7 @@ public class UserRepositoryImpl implements CineastsUserDetailsService {
 After that a logged in user was available in the session and could so be used for all the social interactions. Most of the work done next was adding controller methods
 and JSPs for the views.
 
-== Oh the Glamour - More UI
+## Oh the Glamour - More UI
 
 [[listing.png]]
 
@@ -605,7 +605,7 @@ and JSPs for the views.
 [[recs.png]]
 
 
-== The dusty archives - Importing Data
+## The dusty archives - Importing Data
 
 Now it was time to pull the data from themoviedb.org. Registering there and getting an API key was simple, using the API on the commandline with curl too.
 Looking at the JSON returned for movies and people I decided to pimp my domain model and add some more fields so that the representation in the UI was worth
@@ -642,7 +642,7 @@ private Movie doImportMovie(String movieId) {
 
 ```
 
-== Movies! Friends! Bargains! - Recommendations
+## Movies! Friends! Bargains! - Recommendations
 
 In the last part of this exercise I wanted to add some recommendation algorithms to my app. One was the recommendation of movies that my friends liked very much 
 (and their friends in descending importance). The second was recommendations for new friends that also liked the movies that I liked most.
