@@ -1,5 +1,6 @@
 # Tutorial Spring Data Graph
-### Written by Michael Hunger <http://twitter.com/mesirii>, updated for Spring Data Neo4j 4, M1
+
+_Originally Written by [Michael Hunger](http://twitter.com/mesirii), updated for Spring Data Neo4j 4._
 
 ## Allow me to introduce - Cineasts.net 
 
